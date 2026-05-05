@@ -4,8 +4,8 @@ import math
 import time
 # start webcam
 cap = cv2.VideoCapture(0)
-cap.set(3, 100)
-cap.set(4, 100)
+cap.set(3, 1280)  # width
+cap.set(4, 720)   # height
 # model
 model = YOLO("yolo-Weights/yolov8n.pt")
 # object classes
@@ -13,6 +13,7 @@ classNames = ["pessoa", "bicicleta", "carro", "motocicleta", "avião", "ônibus"
 
 while True:
     success, img = cap.read()
+    img = cv2.flip(img, 1)  # inverte horizontalmente a imagem
     # results= model(img, stream=True)
     results = model.predict(img, stream=True)
     # coordinates
